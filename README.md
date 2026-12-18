@@ -212,6 +212,15 @@ is general; what counts as a sampling unit or a plausible value is not.
     dependency on a host we can't reliably reach. Zenodo carries WFO's
     descriptive record but not the periodic versioned data releases.
 
+- **Leave-one-group-out diagnostics** (`R/group_holdout.R`) -- for trait models
+  trained with enspec-plsr. `qc_group_holdout_summary()` compares a
+  `leave_one_group_out` run with the matching random-split run (nothing is
+  refitted) and returns one row per trait x held-out group: error ratio
+  (RMSE unseen / RMSE seen) and bias. `qc_plot_group_holdout()` draws the trait x
+  group heatmap. The group can be anything: family, crop, site, year.
+  Read the ratio with the absolute error: a model that is poor either way
+  also has a ratio near 1.
+
 - **Reporting/provenance** (`R/qc_report.R`): `qc_write_log()`,
   `qc_build_report()` (a per-check counts summary -- deliberately does
   *not* try to merge flags from different grains into one per-id column;
